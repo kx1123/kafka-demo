@@ -1,0 +1,13 @@
+# ⚠️ 注意：因为我们的 Kafka UI 占用了 8080 端口，所以把 Java 项目的端口改成 8081，防止冲突
+server:
+  port: 8081
+
+spring:
+  kafka:
+    # 告诉 Java 代码去哪里找 Kafka (就是刚才 Docker 暴露出的本机的 9092)
+    bootstrap-servers: localhost:9092
+    consumer:
+      # ⚠️ 必填项：消费者组的名字（黑话复习：一个组内共享消息）
+      group-id: my-java-group
+      # 如果 Kafka 里有旧数据，从最早的开始读（earliest）还是从最新的开始读（latest）
+      auto-offset-reset: earliest
